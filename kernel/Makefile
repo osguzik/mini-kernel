@@ -102,7 +102,8 @@ override CFLAGS += \
     -mno-mmx \
     -mno-sse \
     -mno-red-zone \
-    -mcmodel=kernel
+    -mcmodel=kernel \
+	-masm=intel
 
 # Internal C preprocessor flags that should not be changed by the user.
 override CPPFLAGS := \
