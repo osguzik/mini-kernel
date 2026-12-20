@@ -6,6 +6,7 @@ A minimal operating system kernel for x86-64
 
 - GNU make
 - GCC or Clang (x86-64 ELF)
+- NASM
 - xorriso
 - QEMU
 
@@ -14,7 +15,7 @@ A minimal operating system kernel for x86-64
 Debian/Ubuntu:
 
 ```
-sudo apt install build-essential xorriso qemu-system-x86
+sudo apt install build-essential nasm xorriso qemu-system-x86
 ```
 
 ## Build and run
