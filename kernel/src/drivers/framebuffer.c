@@ -52,3 +52,36 @@ void fb_drawchar(char c, uint32_t x, uint32_t y, uint32_t fg, uint32_t bg) {
         }
     }
 }
+
+uint32_t fb_width(void) {
+    if (!current_fb) {
+        return 0;
+    }
+    return current_fb->width;
+}
+
+uint32_t fb_height(void) {
+    if (!current_fb) {
+        return 0;
+    }
+    return current_fb->height;
+}
+
+void fb_scroll(uint32_t rows, uint32_t color) {
+    if (!current_fb || rows == 0) {
+        return;
+    }
+    if (rows >= current_fb->height) {
+        fb_fillrect(0, 0, current_fb->width, current_fb->height, color);
+        return;
+    }
+
+    volatile uint32_t *fb_ptr = current_fb->address;
+    for (uint32_t y = 0; y < current_fb->height - rows; y++) {
+        for (uint32_t x = 0; x < current_fb->width; x++) {
+            fb_ptr[y * (current_fb->pitch / 4) + x] = fb_ptr[(y + rows) * (current_fb->pitch / 4) + x];
+        }
+    }
+
+    fb_fillrect(0, current_fb->height - rows, current_fb->width, rows, color);
+}
