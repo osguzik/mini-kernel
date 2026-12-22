@@ -1,3 +1,5 @@
+#include "arch/x86_64/cpu.h"
+#include "arch/x86_64/idt.h"
 #include "kprintf.h"
 #include "serial.h"
 #include "framebuffer.h"
@@ -34,18 +36,12 @@ static volatile uint64_t limine_requests_start_marker[] = LIMINE_REQUESTS_START_
 __attribute__((used, section(".limine_requests_end")))
 static volatile uint64_t limine_requests_end_marker[] = LIMINE_REQUESTS_END_MARKER;
 
-// Halt and catch fire function.
-static void hcf(void) {
-    for (;;) {
-        asm ("hlt");
-    }
-}
-
 // The following will be our kernel's entry point.
 // If renaming kmain() to something else, make sure to change the
 // linker script accordingly.
 void kmain(void) {
     serial_init();
+    idt_init();
     kprintf("mini-kernel: booting\n");
 
     // Ensure the bootloader actually understands our base revision (see spec).
@@ -60,7 +56,7 @@ void kmain(void) {
     }
 
     struct limine_framebuffer *fb = framebuffer_request.response->framebuffers[0];
-    kprintf("framebuffer: mode=%lux%lux%u, pitch=%lu, addr=%p\n",
+    kprintf("framebuffer: mode=%lux%lux%u pitch=%lu addr=%p\n",
             fb->width, fb->height, fb->bpp, fb->pitch, fb->address);
 
     if (fb->memory_model != LIMINE_FRAMEBUFFER_RGB || fb->bpp != 32) {
