@@ -2,6 +2,8 @@
 #include "font.h"
 #include "framebuffer.h"
 
+#include <stdint.h>
+
 static uint32_t cursor_x;
 static uint32_t cursor_y;
 static uint32_t console_cols;
