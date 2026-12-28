@@ -1,5 +1,6 @@
 #include "framebuffer.h"
 #include "font.h"
+#include <string.h>
 
 static struct limine_framebuffer *current_fb;
 
@@ -76,12 +77,9 @@ void fb_scroll(uint32_t rows, uint32_t color) {
         return;
     }
 
-    volatile uint32_t *fb_ptr = current_fb->address;
-    for (uint32_t y = 0; y < current_fb->height - rows; y++) {
-        for (uint32_t x = 0; x < current_fb->width; x++) {
-            fb_ptr[y * (current_fb->pitch / 4) + x] = fb_ptr[(y + rows) * (current_fb->pitch / 4) + x];
-        }
-    }
+    uint8_t *base = current_fb->address;
+    size_t bytes = (size_t)(current_fb->height - rows) * current_fb->pitch;
 
+    memmove(base, base + (size_t)rows * current_fb->pitch, bytes);
     fb_fillrect(0, current_fb->height - rows, current_fb->width, rows, color);
 }
