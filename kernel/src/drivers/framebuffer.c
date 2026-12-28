@@ -1,6 +1,6 @@
 #include "framebuffer.h"
 #include "font.h"
-#include <string.h>
+#include "string.h"
 
 static struct limine_framebuffer *current_fb;
 
