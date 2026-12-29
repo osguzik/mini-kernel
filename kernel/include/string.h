@@ -1,5 +1,5 @@
-#ifndef MEMORY_H
-#define MEMORY_H
+#ifndef STRING_H
+#define STRING_H
 
 #include <stdint.h>
 #include <stddef.h>
@@ -9,9 +9,12 @@ void *memset(void *s, int c, size_t n);
 void *memmove(void *dest, const void *src, size_t n);
 int memcmp(const void *s1, const void *s2, size_t n);
 
+size_t strlen(const char *s);
+int strcmp(const char *s1, const char *s2);
+
 // Make uses of these functions go through the compiler builtins, which the
 // compiler can optimise (e.g. inline) even when building freestanding code,
-// falling back to calling the implementations in memory.c otherwise.
+// falling back to calling the implementations in string.c otherwise.
 #define memcpy __builtin_memcpy
 #define memset __builtin_memset
 #define memmove __builtin_memmove
