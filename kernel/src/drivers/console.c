@@ -21,12 +21,16 @@ static void console_newline(void) {
 }
 
 void console_init(void) {
-    cursor_x = 0;
-    cursor_y = 0;
     console_cols = fb_width() / FONT_WIDTH;
     console_rows = fb_height() / FONT_HEIGHT;
     fg_color = fb_rgb(255, 255, 255);
     bg_color = fb_rgb(0, 0, 0);
+    console_clear();
+}
+
+void console_clear(void) {
+    cursor_x = 0;
+    cursor_y = 0;
     fb_fillrect(0, 0, fb_width(), fb_height(), bg_color);
 }
 
