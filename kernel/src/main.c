@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <stdbool.h>
 #include <limine.h>
+#include "shell.h"
 
 // Set the base revision to 6, this is recommended as this is the latest
 // base revision described by the Limine boot protocol specification.
@@ -68,6 +69,15 @@ void kmain(void) {
 
     console_init();
     console_puts("mini-kernel\n");
+
+    // Temporary input until keyboard support is available.
+    char line1[] = "clear";
+    char line2[] = "  help  ";
+    char line3[] = "test 123 abc";
+
+    shell_exec(line1);
+    shell_exec(line2);
+    shell_exec(line3);
 
     // We're done, just hang...
     hcf();
