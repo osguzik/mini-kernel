@@ -88,6 +88,7 @@ override LD_HAS_FLAG = $(shell ! LC_ALL=C $(CC) $(CFLAGS) $(LDFLAGS) -Wl,--help 
 override CFLAGS += \
     -Wall \
     -Wextra \
+    -Wwrite-strings \
     -std=gnu11 \
     -ffreestanding \
     -fno-exceptions \

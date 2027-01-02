@@ -29,6 +29,17 @@ static int shell_split(char *line, char **argv) {
     return argc;
 }
 
+static void print_help(void) {
+    console_puts("help  - List commands\n");
+    console_puts("clear - Clear the screen\n");
+}
+
+static void print_unknown_command(const char* arg0) {
+    console_puts("Unknown command: ");
+    console_puts(arg0);
+    console_putc('\n');
+}
+
 void shell_exec(char *line) {
     char *argv[SHELL_MAX_ARGS + 1];
 
@@ -43,13 +54,10 @@ void shell_exec(char *line) {
     }
 
     if (strcmp(argv[0], "help") == 0) {
-        console_puts("help  - List commands\n");
-        console_puts("clear - Clear the screen\n");
+        print_help();
     } else if (strcmp(argv[0], "clear") == 0) {
         console_clear();
     } else {
-        console_puts("Unknown command: ");
-        console_puts(argv[0]);
-        console_putc('\n');
+        print_unknown_command(argv[0]);
     }
 }

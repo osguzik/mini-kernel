@@ -4,12 +4,12 @@
 #include "serial.h"
 #include "framebuffer.h"
 #include "console.h"
+#include "shell.h"
 
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
 #include <limine.h>
-#include "shell.h"
 
 // Set the base revision to 6, this is recommended as this is the latest
 // base revision described by the Limine boot protocol specification.
