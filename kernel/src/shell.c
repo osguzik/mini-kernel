@@ -34,7 +34,7 @@ static void print_help(void) {
     console_puts("clear - Clear the screen\n");
 }
 
-static void print_unknown_command(const char* arg0) {
+static void print_unknown_command(const char *arg0) {
     console_puts("Unknown command: ");
     console_puts(arg0);
     console_putc('\n');
