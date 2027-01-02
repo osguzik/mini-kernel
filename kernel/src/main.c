@@ -4,6 +4,7 @@
 #include "serial.h"
 #include "framebuffer.h"
 #include "console.h"
+#include "shell.h"
 
 #include <stdint.h>
 #include <stddef.h>
@@ -68,6 +69,15 @@ void kmain(void) {
 
     console_init();
     console_puts("mini-kernel\n");
+
+    // Temporary input until keyboard support is available.
+    char line1[] = "clear";
+    char line2[] = "  help  ";
+    char line3[] = "test 123 abc";
+
+    shell_exec(line1);
+    shell_exec(line2);
+    shell_exec(line3);
 
     // We're done, just hang...
     hcf();
